@@ -1,4 +1,6 @@
+#if WINDOWS
 using System.Windows;
+#endif
 using CommandHub.Models;
 
 namespace CommandHub.Layout;
@@ -74,13 +76,20 @@ public static class BoardGrid
         return (Math.Clamp(col, 0, Columns - 1), Math.Max(row, 0));
     }
 
-    public static Rect CellRect(int col, int row, TileSize size)
+    public static (double X, double Y, double Width, double Height) CellBounds(int col, int row, TileSize size)
     {
         var (cols, rows) = TileSizes.Span(size);
-        return new Rect(
+        return (
             col * (CellWidth + Gap),
             row * (CellHeight + Gap),
             cols * CellWidth + (cols - 1) * Gap,
             rows * CellHeight + (rows - 1) * Gap);
     }
+#if WINDOWS
+    public static Rect CellRect(int col, int row, TileSize size)
+    {
+        var b = CellBounds(col, row, size);
+        return new Rect(b.X, b.Y, b.Width, b.Height);
+    }
+#endif
 }

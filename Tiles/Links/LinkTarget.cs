@@ -29,7 +29,7 @@ public static class LinkTarget
         if (t.Length == 0) return LinkKind.Invalid;
         if (IsWeb(t)) return LinkKind.Web;
         bool looksLikePath = t.StartsWith(@"\\") || (t.Length >= 3 && char.IsLetter(t[0]) && t[1] == ':' && (t[2] == '\\' || t[2] == '/'));
-        if (!looksLikePath) return LinkKind.Invalid;
+        if (!looksLikePath && !t.StartsWith("/", StringComparison.Ordinal)) return LinkKind.Invalid;
         return Path.HasExtension(t.TrimEnd('\\', '/')) ? LinkKind.File : LinkKind.Folder;
     }
 

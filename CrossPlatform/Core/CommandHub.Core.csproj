@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <!-- Link the existing sources so Windows and the new desktop share the same data rules. -->
+  <ItemGroup>
+    <Compile Include="../../Models/*.cs" Link="Shared/Models/%(Filename)%(Extension)" />
+    <Compile Include="../../Layout/BoardGrid.cs" Link="Shared/Layout/BoardGrid.cs" />
+    <Compile Include="../../Money/MoneyModels.cs" Link="Shared/Money/MoneyModels.cs" />
+    <Compile Include="../../Money/MoneyLogic.cs" Link="Shared/Money/MoneyLogic.cs" />
+    <Compile Include="../../Journal/JournalLogic.cs" Link="Shared/Journal/JournalLogic.cs" />
+    <Compile Include="../../Planner/PlanItem.cs" Link="Shared/Planner/PlanItem.cs" />
+    <Compile Include="../../Planner/PlannerLogic.cs" Link="Shared/Planner/PlannerLogic.cs" />
+    <Compile Include="../../Settings/SettingsLogic.cs" Link="Shared/Settings/SettingsLogic.cs" />
+    <Compile Include="../../Study/StudyLog.cs" Link="Shared/Study/StudyLog.cs" />
+    <Compile Include="../../Study/StudyStats.cs" Link="Shared/Study/StudyStats.cs" />
+    <Compile Include="../../Services/DataStore.cs" Link="Shared/Services/DataStore.cs" />
+    <Compile Include="../../Services/ThemeCatalog.cs" Link="Shared/Services/ThemeCatalog.cs" />
+    <Compile Include="../../Services/Net.cs" Link="Shared/Services/Net.cs" />
+    <Compile Include="../../Tiles/Json.cs" Link="Shared/Tiles/Json.cs" />
+    <Compile Include="../../Tiles/Greeting/GreetingText.cs" Link="Shared/Tiles/Greeting/GreetingText.cs" />
+    <Compile Include="../../Tiles/Note/NoteContent.cs" Link="Shared/Tiles/Note/NoteContent.cs" />
+    <Compile Include="../../Tiles/Todo/TodoContent.cs" Link="Shared/Tiles/Todo/TodoContent.cs" />
+    <Compile Include="../../Tiles/Links/LinksContent.cs" Link="Shared/Tiles/Links/LinksContent.cs" />
+    <Compile Include="../../Tiles/Links/LinkTarget.cs" Link="Shared/Tiles/Links/LinkTarget.cs" />
+    <Compile Include="../../Tiles/Habits/HabitsContent.cs" Link="Shared/Tiles/Habits/HabitsContent.cs" />
+    <Compile Include="../../Tiles/Countdown/CountdownContent.cs" Link="Shared/Tiles/Countdown/CountdownContent.cs" />
+    <Compile Include="../../Tiles/Progress/TimeProgress.cs" Link="Shared/Tiles/Progress/TimeProgress.cs" />
+    <Compile Include="../../Tiles/Focus/StintReader.cs" Link="Shared/Tiles/Focus/StintReader.cs" />
+    <Compile Include="../../Tiles/Weather/WeatherApi.cs" Link="Shared/Tiles/Weather/WeatherApi.cs" />
+    <Compile Include="../../Tiles/News/NewsFeed.cs" Link="Shared/Tiles/News/NewsFeed.cs" />
+    <Compile Include="../../Tiles/SystemPulse/SystemStats.cs" Link="Shared/Tiles/SystemPulse/SystemStats.cs" />
+    <Compile Include="../../Tiles/SystemPulse/LinuxSystemStats.cs" Link="Shared/Tiles/SystemPulse/LinuxSystemStats.cs" />
+  </ItemGroup>
+</Project>

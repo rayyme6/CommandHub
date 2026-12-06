@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/CommandHub.Core.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <Compile Include="../../CommandHub.Tests/GlobalUsings.cs" Link="GlobalUsings.cs" />
+    <Compile Include="../../CommandHub.Tests/DataStoreTests.cs" Link="DataStoreTests.cs" />
+    <Compile Include="../../CommandHub.Tests/HomeUpgradeTests.cs" Link="HomeUpgradeTests.cs" />
+    <Compile Include="../../CommandHub.Tests/PlannerTests.cs" Link="PlannerTests.cs" />
+    <Compile Include="../../CommandHub.Tests/MoneyJournalTests.cs" Link="MoneyJournalTests.cs" />
+    <Compile Include="../../CommandHub.Tests/SettingsTests.cs" Link="SettingsTests.cs" />
+    <Compile Include="../../CommandHub.Tests/ThemeCatalogTests.cs" Link="ThemeCatalogTests.cs" />
+    <Compile Include="../../CommandHub.Tests/StudyTests.cs" Link="StudyTests.cs" />
+    <Compile Include="../../CommandHub.Tests/TileContentTests.cs" Link="TileContentTests.cs" />
+    <Compile Include="../../CommandHub.Tests/LinkGroupTests.cs" Link="LinkGroupTests.cs" />
+    <Compile Include="../../CommandHub.Tests/NewsTests.cs" Link="NewsTests.cs" />
+    <Compile Include="../../CommandHub.Tests/NewTileLogicTests.cs" Link="NewTileLogicTests.cs" />
+    <Compile Include="../../CommandHub.Tests/ModelTests.cs" Link="ModelTests.cs" />
+  </ItemGroup>
+</Project>

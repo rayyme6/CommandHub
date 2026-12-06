@@ -31,9 +31,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="CommandHub.Tests/**;docs/**;.superpowers/**;AddOnProjects/**" />
-    <None Remove="CommandHub.Tests/**;docs/**;.superpowers/**;AddOnProjects/**" />
-    <Page Remove="CommandHub.Tests/**;AddOnProjects/**" />
+    <Compile Remove="CommandHub.Tests/**;docs/**;.superpowers/**;AddOnProjects/**;CrossPlatform/**" />
+    <None Remove="CommandHub.Tests/**;docs/**;.superpowers/**;AddOnProjects/**;CrossPlatform/**" />
+    <Page Remove="CommandHub.Tests/**;AddOnProjects/**;CrossPlatform/**" />
   </ItemGroup>
 
 </Project>

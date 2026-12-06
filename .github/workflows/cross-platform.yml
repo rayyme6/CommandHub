@@ -1,0 +1,35 @@
+name: Cross-platform preview
+on:
+  push:
+    branches: [linux-port]
+  pull_request:
+    paths: ['CrossPlatform/**', 'Tiles/**', 'Layout/**', 'Models/**', 'Services/**', 'CommandHub.csproj', '.github/workflows/cross-platform.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test CrossPlatform/Tests/CommandHub.Core.Tests.csproj -c Release
+      - run: dotnet build CrossPlatform/Desktop/CommandHub.Desktop.csproj -c Release
+      - if: runner.os == 'Windows'
+        run: dotnet test CommandHub.Tests -c Release
+      - if: runner.os == 'Linux'
+        run: dotnet publish CrossPlatform/Desktop/CommandHub.Desktop.csproj -c Release -r linux-x64 --self-contained true -o preview
+      - if: runner.os == 'Linux'
+        run: tar -czf commandhub-linux-x64-preview.tar.gz -C preview .
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: commandhub-linux-x64-preview
+          path: commandhub-linux-x64-preview.tar.gz

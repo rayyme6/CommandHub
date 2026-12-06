@@ -25,12 +25,16 @@ public static class SystemStats
 
     public static CpuTimes ReadCpuTimes()
     {
+        if (OperatingSystem.IsLinux()) return LinuxSystemStats.ReadCpuTimes();
+        if (!OperatingSystem.IsWindows()) return default;
         if (!GetSystemTimes(out long idle, out long kernel, out long user)) return default;
         return new CpuTimes(idle, kernel, user);
     }
 
     public static SystemSnapshot Sample()
     {
+        if (OperatingSystem.IsLinux()) return LinuxSystemStats.Sample();
+        if (!OperatingSystem.IsWindows()) return new SystemSnapshot(0, 0, 0, 0, 0, null, false, TimeSpan.FromMilliseconds(Environment.TickCount64));
         var mem = new MemoryStatusEx { Length = (uint)Marshal.SizeOf<MemoryStatusEx>() };
         double memTotal = 0, memUsed = 0, memPct = 0;
         if (GlobalMemoryStatusEx(ref mem))
